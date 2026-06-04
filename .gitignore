@@ -1,0 +1,29 @@
+# Dependency directories
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dotenv environment variable files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.sln
+*.sw?
+
+# Uploaded user content
+public/images/uploads/*
+!public/images/uploads/.gitkeep

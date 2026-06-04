@@ -1,0 +1,195 @@
+<%# ============================================================ %>
+<%# views/index.ejs - Landing/Home Page %>
+<%# ============================================================ %>
+<%- include('partials/header') %>
+
+<%# ============================================================ %>
+<%# Hero Section %>
+<%# ============================================================ %>
+<section class="hero-section">
+  <div class="hero-bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="container">
+    <div class="row align-items-center min-vh-80">
+      <div class="col-lg-6">
+        <div class="hero-badge mb-4">
+          <i class="bi bi-shield-check-fill text-success me-2"></i>
+          Enterprise-Grade Security
+        </div>
+        <h1 class="hero-title">
+          Secure User<br />
+          <span class="gradient-text">Authentication</span><br />
+          Made Simple
+        </h1>
+        <p class="hero-subtitle">
+          A production-ready authentication system featuring JWT tokens, bcrypt password hashing, role-based access control, and a beautiful responsive interface.
+        </p>
+        <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
+          <a href="/register" class="btn btn-primary-gradient btn-lg px-4">
+            <i class="bi bi-person-plus-fill me-2"></i>Get Started Free
+          </a>
+          <a href="/login" class="btn btn-outline-glass btn-lg px-4">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+          </a>
+        </div>
+        <div class="hero-stats d-flex gap-4 mt-5">
+          <div class="stat-item">
+            <div class="stat-number">256-bit</div>
+            <div class="stat-label">AES Encryption</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-number">JWT</div>
+            <div class="stat-label">Token Auth</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-number">RBAC</div>
+            <div class="stat-label">Access Control</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-card-stack">
+          <%# Floating UI Cards %>
+          <div class="floating-card card-1 glass-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-circle bg-success-soft">
+                <i class="bi bi-shield-lock-fill text-success"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">JWT Protected</div>
+                <div class="text-muted small">HTTP-Only Cookies</div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card card-2 glass-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-circle bg-primary-soft">
+                <i class="bi bi-people-fill text-primary"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">Role-Based Access</div>
+                <div class="text-muted small">Admin & User Roles</div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-card card-3 glass-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="icon-circle bg-warning-soft">
+                <i class="bi bi-key-fill text-warning"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">Bcrypt Hashing</div>
+                <div class="text-muted small">Salt Rounds: 12</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-main-card glass-card">
+            <div class="text-center py-4">
+              <div class="big-shield-icon mb-3">
+                <i class="bi bi-shield-lock-fill"></i>
+              </div>
+              <h4 class="fw-bold mb-2">AuthSystem</h4>
+              <p class="text-muted mb-3">Secure. Scalable. Simple.</p>
+              <div class="security-badges d-flex justify-content-center gap-2 flex-wrap">
+                <span class="badge bg-success-soft text-success">✓ Helmet.js</span>
+                <span class="badge bg-primary-soft text-primary">✓ Rate Limiting</span>
+                <span class="badge bg-warning-soft text-warning">✓ CSRF</span>
+                <span class="badge bg-info-soft text-info">✓ Sanitization</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# ============================================================ %>
+<%# Features Section %>
+<%# ============================================================ %>
+<section class="features-section py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title">Everything You Need</h2>
+      <p class="section-subtitle">A complete authentication solution with enterprise-grade features</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon mb-3">
+            <i class="bi bi-person-check-fill"></i>
+          </div>
+          <h5 class="feature-title">Secure Registration</h5>
+          <p class="feature-desc">Complete registration with full name, username, email, phone, and role selection. All with real-time validation.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon feature-icon-admin mb-3">
+            <i class="bi bi-shield-shaded"></i>
+          </div>
+          <h5 class="feature-title">Admin Dashboard</h5>
+          <p class="feature-desc">Full user management panel for admins. View, edit, delete users, and change roles with a powerful data table.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon feature-icon-warning mb-3">
+            <i class="bi bi-key-fill"></i>
+          </div>
+          <h5 class="feature-title">Password Security</h5>
+          <p class="feature-desc">Bcrypt with 12 salt rounds. Strong password enforcement with uppercase, lowercase, numbers, and special characters.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon feature-icon-info mb-3">
+            <i class="bi bi-envelope-check-fill"></i>
+          </div>
+          <h5 class="feature-title">Email Verification</h5>
+          <p class="feature-desc">Account activation via email with secure SHA-256 hashed tokens that expire in 24 hours.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon feature-icon-success mb-3">
+            <i class="bi bi-arrow-repeat"></i>
+          </div>
+          <h5 class="feature-title">Password Reset</h5>
+          <p class="feature-desc">Secure forgot-password flow with time-limited (1 hour) reset tokens sent via email.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card glass-card h-100">
+          <div class="feature-icon feature-icon-purple mb-3">
+            <i class="bi bi-graph-up-arrow"></i>
+          </div>
+          <h5 class="feature-title">Rate Limiting</h5>
+          <p class="feature-desc">Brute-force protection with rate limiting on auth endpoints. 10 attempts per 15 minutes maximum.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# ============================================================ %>
+<%# CTA Section %>
+<%# ============================================================ %>
+<section class="cta-section py-5">
+  <div class="container">
+    <div class="cta-card glass-card text-center p-5">
+      <h2 class="cta-title mb-3">Ready to Get Started?</h2>
+      <p class="cta-subtitle mb-4">Create your account in seconds. No credit card required.</p>
+      <a href="/register" class="btn btn-primary-gradient btn-lg px-5">
+        <i class="bi bi-rocket-takeoff-fill me-2"></i>Create Free Account
+      </a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,224 @@
+<%# ============================================================ %>
+<%# views/profile.ejs - User Profile Edit Page %>
+<%# ============================================================ %>
+<%- include('partials/header') %>
+
+<section class="dashboard-section py-4">
+  <div class="container">
+
+    <div class="page-header mb-4">
+      <h2 class="page-title"><i class="bi bi-person-circle me-2"></i>My Profile</h2>
+      <a href="/dashboard" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+      </a>
+    </div>
+
+    <div class="row g-4">
+
+      <%# Left Column - Avatar %>
+      <div class="col-lg-3">
+        <div class="glass-card text-center sticky-top" style="top: 80px;">
+          <img src="/images/<%= user.profileImage || 'default-avatar.png' %>"
+               alt="<%= user.fullName %>"
+               class="profile-pic-xl mb-3"
+               id="profilePreview"
+               onerror="this.src='/images/default-avatar.png'" />
+          <h5 class="fw-bold mb-0"><%= user.fullName %></h5>
+          <p class="text-muted mb-2">@<%= user.username %></p>
+          <span class="badge role-badge-<%= user.role %>">
+            <i class="bi bi-<%= user.role === 'admin' ? 'shield-fill-check' : 'person-fill' %> me-1"></i>
+            <%= user.role.charAt(0).toUpperCase() + user.role.slice(1) %>
+          </span>
+          <% if (user.isVerified) { %>
+          <div class="mt-2"><span class="badge bg-success-soft text-success"><i class="bi bi-patch-check-fill me-1"></i>Verified</span></div>
+          <% } %>
+
+          <hr />
+
+          <div class="d-grid gap-2">
+            <a href="#editProfile" class="btn btn-sm btn-action">Edit Profile</a>
+            <a href="#changePassword" class="btn btn-sm btn-action">Change Password</a>
+            <a href="/dashboard" class="btn btn-sm btn-outline-secondary">Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+      <%# Right Column - Forms %>
+      <div class="col-lg-9">
+
+        <%# Edit Profile Card %>
+        <div class="glass-card mb-4" id="editProfile">
+          <h5 class="card-section-title mb-4"><i class="bi bi-pencil-fill me-2"></i>Edit Profile</h5>
+
+          <form action="/profile/update" method="POST" enctype="multipart/form-data" novalidate>
+
+            <div class="row g-3">
+              <%# Full Name %>
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full Name</label>
+                <div class="input-group-custom">
+                  <i class="bi bi-person-fill input-icon"></i>
+                  <input type="text" class="form-control form-control-custom" id="fullName" name="fullName"
+                         value="<%= user.fullName %>" minlength="2" maxlength="100" />
+                </div>
+              </div>
+
+              <%# Username (read-only) %>
+              <div class="col-md-6">
+                <label class="form-label">Username</label>
+                <div class="input-group-custom">
+                  <i class="bi bi-at input-icon"></i>
+                  <input type="text" class="form-control form-control-custom" value="@<%= user.username %>" readonly />
+                </div>
+                <div class="form-text text-muted">Username cannot be changed.</div>
+              </div>
+
+              <%# Email (read-only) %>
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <div class="input-group-custom">
+                  <i class="bi bi-envelope-fill input-icon"></i>
+                  <input type="email" class="form-control form-control-custom" value="<%= user.email %>" readonly />
+                </div>
+                <div class="form-text text-muted">Contact support to change email.</div>
+              </div>
+
+              <%# Phone %>
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone Number</label>
+                <div class="input-group-custom">
+                  <i class="bi bi-telephone-fill input-icon"></i>
+                  <input type="tel" class="form-control form-control-custom" id="phone" name="phone"
+                         value="<%= user.phone || '' %>" placeholder="+1 (555) 123-4567" />
+                </div>
+              </div>
+
+              <%# Profile Image URL %>
+              <div class="col-md-6">
+                <label for="profileImage" class="form-label">Profile Picture URL</label>
+                <div class="input-group-custom">
+                  <i class="bi bi-link-45deg input-icon"></i>
+                  <input type="url" class="form-control form-control-custom" id="profileImage" name="profileImage"
+                         value="<%= user.profileImage && !user.profileImage.endsWith('.png') && user.profileImage.startsWith('http') ? user.profileImage : '' %>"
+                         placeholder="https://example.com/photo.jpg"
+                         oninput="previewImageUrl(this.value)" />
+                </div>
+              </div>
+
+              <%# Profile Image File Upload %>
+              <div class="col-md-6">
+                <label for="profileImageFile" class="form-label">Upload Photo</label>
+                <input type="file" class="form-control form-control-custom" id="profileImageFile"
+                       name="profileImageFile" accept="image/*"
+                       onchange="previewImageFile(this)" />
+                <div class="form-text text-muted">Max 2MB. JPEG, PNG, GIF, WEBP.</div>
+              </div>
+
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary-gradient px-4">
+                  <i class="bi bi-check-circle-fill me-2"></i>Save Changes
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <%# Change Password Card %>
+        <div class="glass-card mb-4" id="changePassword">
+          <h5 class="card-section-title mb-4"><i class="bi bi-key-fill me-2"></i>Change Password</h5>
+
+          <form action="/profile/change-password" method="POST" novalidate>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="currentPassword" class="form-label">Current Password</label>
+                <div class="input-group-custom">
+                  <i class="bi bi-lock-fill input-icon"></i>
+                  <input type="password" class="form-control form-control-custom" id="currentPassword"
+                         name="currentPassword" placeholder="Enter current password" required />
+                  <button type="button" class="btn-password-toggle" onclick="togglePassword('currentPassword')">
+                    <i class="bi bi-eye-fill" id="currentPassword-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="newPassword" class="form-label">New Password</label>
+                <div class="input-group-custom">
+                  <i class="bi bi-lock-fill input-icon"></i>
+                  <input type="password" class="form-control form-control-custom" id="newPassword"
+                         name="newPassword" placeholder="Min 8 characters" required />
+                  <button type="button" class="btn-password-toggle" onclick="togglePassword('newPassword')">
+                    <i class="bi bi-eye-fill" id="newPassword-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="confirmNewPassword" class="form-label">Confirm New Password</label>
+                <div class="input-group-custom">
+                  <i class="bi bi-lock-check-fill input-icon"></i>
+                  <input type="password" class="form-control form-control-custom" id="confirmNewPassword"
+                         name="confirmNewPassword" placeholder="Repeat new password" required />
+                  <button type="button" class="btn-password-toggle" onclick="togglePassword('confirmNewPassword')">
+                    <i class="bi bi-eye-fill" id="confirmNewPassword-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-warning-gradient px-4">
+                  <i class="bi bi-key-fill me-2"></i>Update Password
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <%# Danger Zone %>
+        <div class="glass-card border-danger-soft">
+          <h5 class="card-section-title text-danger mb-3"><i class="bi bi-exclamation-triangle-fill me-2"></i>Danger Zone</h5>
+          <p class="text-muted small mb-3">Deactivating your account will immediately revoke your access. An admin can reactivate it later.</p>
+          <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deactivateModal">
+            <i class="bi bi-person-x-fill me-2"></i>Deactivate Account
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<%# Deactivate Confirmation Modal %>
+<div class="modal fade" id="deactivateModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-card">
+      <div class="modal-header border-0">
+        <h5 class="modal-title text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>Deactivate Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to deactivate your account? You will be logged out immediately and will not be able to log back in until an admin reactivates your account.</p>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form action="/profile/deactivate" method="POST">
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-person-x-fill me-1"></i>Yes, Deactivate
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function previewImageUrl(url) {
+  if (url) document.getElementById('profilePreview').src = url;
+}
+function previewImageFile(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = (e) => { document.getElementById('profilePreview').src = e.target.result; };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+
+<%- include('partials/footer') %>

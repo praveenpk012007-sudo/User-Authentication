@@ -1,0 +1,107 @@
+<%# ============================================================ %>
+<%# views/login.ejs - User Login Page %>
+<%# ============================================================ %>
+<%- include('partials/header') %>
+
+<section class="auth-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-5 col-lg-6 col-md-8">
+
+        <div class="auth-card glass-card">
+          <%# Header %>
+          <div class="auth-card-header text-center mb-4">
+            <div class="auth-icon-circle mb-3">
+              <i class="bi bi-box-arrow-in-right"></i>
+            </div>
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to your account to continue</p>
+          </div>
+
+          <%# Login Form %>
+          <form id="loginForm" action="/login" method="POST" novalidate>
+
+            <%# Email %>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address <span class="required-star">*</span></label>
+              <div class="input-group-custom">
+                <i class="bi bi-envelope-fill input-icon"></i>
+                <input type="email" class="form-control form-control-custom" id="email" name="email"
+                       placeholder="john@example.com" required autocomplete="email" />
+              </div>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+
+            <%# Password %>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="loginPassword" class="form-label mb-0">Password <span class="required-star">*</span></label>
+                <a href="/forgot-password" class="auth-link small">Forgot password?</a>
+              </div>
+              <div class="input-group-custom">
+                <i class="bi bi-lock-fill input-icon"></i>
+                <input type="password" class="form-control form-control-custom" id="loginPassword" name="password"
+                       placeholder="Enter your password" required autocomplete="current-password" />
+                <button type="button" class="btn-password-toggle" onclick="togglePassword('loginPassword')">
+                  <i class="bi bi-eye-fill" id="loginPassword-eye"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback">Password is required.</div>
+            </div>
+
+            <%# Remember Me %>
+            <div class="mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe" value="true" />
+                <label class="form-check-label" for="rememberMe">
+                  Remember me for 30 days
+                </label>
+              </div>
+            </div>
+
+            <%# Submit %>
+            <button type="submit" class="btn btn-primary-gradient w-100 btn-lg mb-3" id="loginBtn">
+              <span class="btn-text"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</span>
+              <span class="btn-spinner spinner-border spinner-border-sm d-none" role="status"></span>
+            </button>
+
+            <%# Register Link %>
+            <div class="text-center">
+              <p class="mb-0 text-muted">Don't have an account?
+                <a href="/register" class="auth-link">Create one now</a>
+              </p>
+            </div>
+
+          </form>
+
+          <%# Demo Credentials %>
+          <div class="demo-credentials mt-4">
+            <p class="demo-title"><i class="bi bi-info-circle me-1"></i>Demo Credentials</p>
+            <div class="row g-2">
+              <div class="col-6">
+                <button class="btn btn-demo w-100" onclick="fillDemo('user@demo.com', 'Demo@1234')">
+                  <i class="bi bi-person me-1"></i>User Demo
+                </button>
+              </div>
+              <div class="col-6">
+                <button class="btn btn-demo-admin w-100" onclick="fillDemo('admin@demo.com', 'Admin@1234')">
+                  <i class="bi bi-shield me-1"></i>Admin Demo
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function fillDemo(email, password) {
+  document.getElementById('email').value = email;
+  document.getElementById('loginPassword').value = password;
+}
+</script>
+
+<%- include('partials/footer') %>

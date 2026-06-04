@@ -1,0 +1,46 @@
+<%# ============================================================ %>
+<%# views/error.ejs - Error Page %>
+<%# ============================================================ %>
+<%- include('partials/header') %>
+
+<section class="error-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center">
+        <div class="error-card glass-card">
+          <div class="error-code gradient-text"><%= statusCode || 500 %></div>
+          <h2 class="error-title">
+            <% if (statusCode === 404) { %>
+              Page Not Found
+            <% } else if (statusCode === 403) { %>
+              Access Denied
+            <% } else if (statusCode === 401) { %>
+              Unauthorized
+            <% } else { %>
+              Something Went Wrong
+            <% } %>
+          </h2>
+          <p class="error-message text-muted mb-4"><%= message || 'An unexpected error occurred. Please try again.' %></p>
+
+          <% if (process.env.NODE_ENV === 'development' && locals.stack) { %>
+          <details class="text-start mb-4">
+            <summary class="text-muted small cursor-pointer">Stack Trace (dev only)</summary>
+            <pre class="error-stack small text-danger mt-2"><%= stack %></pre>
+          </details>
+          <% } %>
+
+          <div class="d-flex justify-content-center gap-3">
+            <a href="/" class="btn btn-primary-gradient">
+              <i class="bi bi-house-fill me-2"></i>Go Home
+            </a>
+            <button onclick="history.back()" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left me-2"></i>Go Back
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
